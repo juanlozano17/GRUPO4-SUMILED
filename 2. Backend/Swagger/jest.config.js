@@ -7,7 +7,20 @@ const config = {
   restoreMocks: true,
   verbose: true,
   forceExit: true,
-  reporters: ['default'],
+  maxWorkers: 1,
+  reporters: [
+    'default',
+    [
+      'jest-html-reporters',
+      {
+        publicPath: './reports/backend',
+        filename: 'reporte-backend.html',
+        expand: true,
+        pageTitle: 'Reporte de Pruebas - Backend SUMILED',
+        hideIcon: false,
+      },
+    ],
+  ],
 };
 
 export default config;

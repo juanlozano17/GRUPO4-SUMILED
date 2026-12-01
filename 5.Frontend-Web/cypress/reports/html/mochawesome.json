@@ -1,0 +1,181 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 5,
+    "passes": 5,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-12-01T16:59:19.513Z",
+    "end": "2026-12-01T16:59:22.139Z",
+    "duration": 2626,
+    "testsRegistered": 5,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "ef80a4f0-09b5-43f2-a06d-cd950e20e12e",
+      "title": "",
+      "fullFile": "cypress\\e2e\\acceptance\\sumiled.acceptance.cy.js",
+      "file": "cypress\\e2e\\acceptance\\sumiled.acceptance.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "00e03869-527d-4683-afbd-ba3eef98abdc",
+          "title": "Nivel 5: Pruebas de Aceptación (UAT) - Criterios del Usuario SUMILED",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "AT-01: El usuario debe poder acceder a la interfaz de registro o autenticación",
+              "fullTitle": "Nivel 5: Pruebas de Aceptación (UAT) - Criterios del Usuario SUMILED AT-01: El usuario debe poder acceder a la interfaz de registro o autenticación",
+              "timedOut": null,
+              "duration": 1197,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('/register');\ncy.url().should('satisfy', url => url.includes('/register') || url.includes('/login'));\ncy.get('body').should('be.visible');",
+              "err": {},
+              "uuid": "332a81ea-a988-415f-a900-365dda4478e6",
+              "parentUUID": "00e03869-527d-4683-afbd-ba3eef98abdc",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "AT-02: El sistema debe restringir acceso sin autorización en endpoints protegidos",
+              "fullTitle": "Nivel 5: Pruebas de Aceptación (UAT) - Criterios del Usuario SUMILED AT-02: El sistema debe restringir acceso sin autorización en endpoints protegidos",
+              "timedOut": null,
+              "duration": 55,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.request({\n  method: 'GET',\n  url: 'http://localhost:3001/api/productos',\n  failOnStatusCode: false\n}).then(res => {\n  expect(res.status).to.be.oneOf([401, 403]);\n});",
+              "err": {},
+              "uuid": "7897aad2-aff0-455b-8358-b17d50dd6c1c",
+              "parentUUID": "00e03869-527d-4683-afbd-ba3eef98abdc",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "AT-03: El sistema debe rechazar un token inválido en rutas protegidas",
+              "fullTitle": "Nivel 5: Pruebas de Aceptación (UAT) - Criterios del Usuario SUMILED AT-03: El sistema debe rechazar un token inválido en rutas protegidas",
+              "timedOut": null,
+              "duration": 20,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.request({\n  method: 'GET',\n  url: 'http://localhost:3001/api/productos',\n  headers: {\n    Authorization: 'Bearer token_invalido_aceptacion'\n  },\n  failOnStatusCode: false\n}).then(res => {\n  expect(res.status).to.be.oneOf([401, 403]);\n});",
+              "err": {},
+              "uuid": "dc1ccde9-51b7-4751-af4d-fd523dbbf8fa",
+              "parentUUID": "00e03869-527d-4683-afbd-ba3eef98abdc",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "AT-04: Debe mantener el estado del navegador tras recargar la vista",
+              "fullTitle": "Nivel 5: Pruebas de Aceptación (UAT) - Criterios del Usuario SUMILED AT-04: Debe mantener el estado del navegador tras recargar la vista",
+              "timedOut": null,
+              "duration": 832,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('/login');\ncy.window().then(win => {\n  win.localStorage.setItem('sumiled_uat_check', 'ok');\n});\ncy.reload();\ncy.window().then(win => {\n  expect(win.localStorage.getItem('sumiled_uat_check')).to.eq('ok');\n  win.localStorage.removeItem('sumiled_uat_check');\n});",
+              "err": {},
+              "uuid": "43a04752-4a87-49df-9dcb-5a7bb067cf4b",
+              "parentUUID": "00e03869-527d-4683-afbd-ba3eef98abdc",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "AT-05: Debe limpiar correctamente los datos de sesión en el navegador",
+              "fullTitle": "Nivel 5: Pruebas de Aceptación (UAT) - Criterios del Usuario SUMILED AT-05: Debe limpiar correctamente los datos de sesión en el navegador",
+              "timedOut": null,
+              "duration": 360,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('/login');\ncy.window().then(win => {\n  win.localStorage.setItem('auth_token', 'demo_token');\n  win.localStorage.removeItem('auth_token');\n  expect(win.localStorage.getItem('auth_token')).to.be.null;\n});",
+              "err": {},
+              "uuid": "408ee3f5-92fb-4534-9b7e-b59adcb729cb",
+              "parentUUID": "00e03869-527d-4683-afbd-ba3eef98abdc",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "332a81ea-a988-415f-a900-365dda4478e6",
+            "7897aad2-aff0-455b-8358-b17d50dd6c1c",
+            "dc1ccde9-51b7-4751-af4d-fd523dbbf8fa",
+            "43a04752-4a87-49df-9dcb-5a7bb067cf4b",
+            "408ee3f5-92fb-4534-9b7e-b59adcb729cb"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 2464,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "8.1.1"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports/html",
+        "overwrite": false,
+        "html": false,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}
