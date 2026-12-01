@@ -1,4 +1,6 @@
-describe('Configuración de Jest en Backend - SUMILED', () => {
+import { describe, test, expect } from '@jest/globals';
+
+describe('Configuración de Jest en Backend', () => {
   test('Jest está funcionando correctamente', () => {
     expect(1 + 1).toBe(2);
   });
@@ -7,7 +9,7 @@ describe('Configuración de Jest en Backend - SUMILED', () => {
     expect(typeof process.version).toBe('string');
   });
 
-  test('La variable de entorno NODE_ENV se carga en modo test', () => {
+  test('Las variables de entorno de prueba se cargan', () => {
     console.log('NODE_ENV:', process.env.NODE_ENV);
     expect(process.env.NODE_ENV).toBe('test');
   });
