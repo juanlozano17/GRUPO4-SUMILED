@@ -1,6 +1,6 @@
 import { jest } from '@jest/globals';
 import bcrypt from 'bcryptjs';
-import { verificarToken } from '../../middlewares/auth.middleware.js';
+import { verificarToken } from '../../src/middlewares/auth.middleware.js';
 
 describe('Nivel 1: Pruebas Unitarias - Backend (SUMILED)', () => {
 
