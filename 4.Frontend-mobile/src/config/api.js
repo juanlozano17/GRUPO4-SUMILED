@@ -1,18 +1,13 @@
 import { Platform } from 'react-native';
 
-// Cambia '192.168.1.X' por la IPv4 de tu PC si pruebas en celular físico con Expo Go
-const LOCAL_IP = '192.168.1.10'; 
+const LOCAL_IP = '172.16.0.2';
+const PORT = '3001'; // ⚠️ Confirma que sea el mismo puerto de tu API / Swagger
 
 const getBaseUrl = () => {
   if (Platform.OS === 'web') {
-    return 'http://localhost:3001/api';
+    return `http://localhost:${PORT}/api`;
   }
-  if (Platform.OS === 'android') {
-    // 10.0.2.2 apunta al localhost de tu PC desde el emulador de Android Studio
-    // Si usas celular físico por Wi-Fi, cambia la siguiente línea por: return `http://${LOCAL_IP}:3001/api`;
-    return 'http://10.0.2.2:3001/api';
-  }
-  return `http://${LOCAL_IP}:3001/api`;
+  return `http://${LOCAL_IP}:${PORT}/api`;
 };
 
 export const API_URL = getBaseUrl();
